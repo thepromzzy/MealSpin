@@ -46,7 +46,7 @@ export default function HomePage() {
     setIsAddMealOpen(false);
      toast({
         title: "Meal Added!",
-        description: `${data.emoji} ${data.name} is now on your list.`,
+        description: `${data.name} is now on your list.`,
       });
   };
 

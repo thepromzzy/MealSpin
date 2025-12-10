@@ -11,6 +11,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Meal } from "@/lib/types";
+import { Utensils } from "lucide-react";
 
 type RandomMealDialogProps = {
   isOpen: boolean;
@@ -74,9 +75,9 @@ export function RandomMealDialog({
         <div className="py-8">
             {mealToDisplay && (
                 <Card className={`text-center border-2 ${!isSpinning ? 'border-primary shadow-2xl animate-in fade-in-0 zoom-in-95' : ''}`}>
-                    <CardContent className="p-6">
-                        <div className={`text-8xl transition-transform duration-500 ${!isSpinning ? 'scale-110' : ''}`}>
-                            {mealToDisplay.emoji}
+                    <CardContent className="p-6 flex flex-col items-center">
+                        <div className={`p-4 bg-muted rounded-lg transition-transform duration-500 ${!isSpinning ? 'scale-110' : ''}`}>
+                            <Utensils className="h-16 w-16 text-muted-foreground" />
                         </div>
                         <h2 className="mt-4 text-3xl font-bold font-headline">{mealToDisplay.name}</h2>
                         <Badge className="mt-2 text-md" variant="secondary">{mealToDisplay.category}</Badge>

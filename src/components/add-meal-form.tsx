@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -24,12 +23,6 @@ const formSchema = z.object({
   category: z.string().min(2, {
     message: "Category must be at least 2 characters.",
   }),
-  emoji: z.string().refine((val) => /\p{Emoji}/u.test(val), {
-    message: "A single emoji is required.",
-  }).transform(val => {
-    const match = val.match(/\p{Emoji}/u);
-    return match ? match[0] : '';
-  }),
 });
 
 type AddMealFormProps = {
@@ -43,7 +36,6 @@ export function AddMealForm({ onSubmit, onCancel }: AddMealFormProps) {
     defaultValues: {
       name: "",
       category: "",
-      emoji: "",
     },
   });
 
@@ -77,22 +69,6 @@ export function AddMealForm({ onSubmit, onCancel }: AddMealFormProps) {
               <FormControl>
                 <Input placeholder="e.g., Italian, Quick, Healthy" {...field} />
               </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="emoji"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Emoji</FormLabel>
-              <FormControl>
-                <Input placeholder="e.g., 🍝" {...field} />
-              </FormControl>
-              <FormDescription>
-                Pick a fun emoji for your meal!
-              </FormDescription>
               <FormMessage />
             </FormItem>
           )}

@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Trash2 } from "lucide-react";
+import { Trash2, Utensils } from "lucide-react";
 import type { Meal } from "@/lib/types";
 import {
   AlertDialog,
@@ -32,7 +32,9 @@ export function MealCard({ meal, onDelete }: MealCardProps) {
     <Card className="flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-in fade-in-50 zoom-in-95">
       <CardHeader className="pb-2">
         <div className="flex items-start justify-between">
-          <div className="text-6xl">{meal.emoji}</div>
+          <div className="text-6xl p-3 bg-muted rounded-lg">
+             <Utensils className="h-10 w-10 text-muted-foreground" />
+          </div>
            <AlertDialog>
             <AlertDialogTrigger asChild>
                 <Button
@@ -49,7 +51,7 @@ export function MealCard({ meal, onDelete }: MealCardProps) {
                 <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                 <AlertDialogDescription>
                     This action cannot be undone. This will permanently delete the
-                    <span className="font-semibold text-foreground"> {meal.emoji} {meal.name}</span> meal from your list.
+                    <span className="font-semibold text-foreground"> {meal.name}</span> meal from your list.
                 </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
